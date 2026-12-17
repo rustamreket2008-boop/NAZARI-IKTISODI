@@ -1,28 +1,55 @@
 <!DOCTYPE html>
-<html lang="tg">
+<html lang="tg" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Тренажёри тестҳо аз Назарияи иқтисодӣ</title>
+  <title>Тренажёри Назарияи иқтисодӣ — Pro</title>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #eef2f7;
       --surface: #ffffff;
       --surface-2: #f8fafc;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --navy: #1e3a8a;
-      --navy-hover: #172554;
-      --navy-soft: #eff6ff;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-border: #86efac;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --red-border: #fca5a5;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+      --surface-3: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-2: #4f46e5;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --bad: #dc2626;
+      --bad-bg: #fee2e2;
+      --bad-border: #fca5a5;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #283548;
+      --accent: #3b82f6;
+      --accent-2: #6366f1;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: rgba(34, 197, 94, 0.45);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --bad-border: rgba(239, 68, 68, 0.45);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
@@ -32,30 +59,60 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px 14px 48px;
+      padding: 18px 14px 54px;
     }
 
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-family: inherit;
+    }
+
+    .icon-btn:hover { background: var(--surface-2); }
 
     h1 {
       margin: 0 0 6px;
-      font-size: 26px;
+      font-size: clamp(22px, 3.5vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .lead {
@@ -68,49 +125,52 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
     .card-title {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 800;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .primary-btn {
       width: 100%;
       border: none;
-      border-radius: 9px;
-      background: var(--navy);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .primary-btn:hover { background: var(--navy-hover); }
+    .primary-btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.97; }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
     .secondary-btn {
       border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #fff;
+      border-radius: 11px;
+      background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 14px;
+      padding: 10px 14px;
       cursor: pointer;
     }
 
-    .secondary-btn:hover { background: var(--surface-2); }
+    .secondary-btn:hover:not(:disabled) { background: var(--surface-3); }
+    .secondary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .mode-grid {
       display: grid;
@@ -118,7 +178,7 @@
       gap: 8px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .mode-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -127,8 +187,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 9px 11px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -137,27 +197,54 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
+      transition: all 0.14s ease;
     }
 
+    .mode-btn:hover { border-color: var(--accent); }
     .mode-btn.active {
-      background: var(--navy-soft);
-      border-color: var(--navy);
-      color: var(--navy);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .mode-count {
       font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: #fff;
+      font-weight: 800;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 1px 7px;
+      color: var(--muted);
     }
 
     .mode-btn.active .mode-count {
-      color: var(--navy);
-      border-color: #bfdbfe;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .size-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .size-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .size-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .toggle-row {
@@ -165,7 +252,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 14px 0 14px;
+      margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
@@ -176,7 +263,7 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 42px;
+      width: 44px;
       height: 24px;
       flex-shrink: 0;
     }
@@ -187,7 +274,7 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #cbd5e1;
+      background: #cbd5e1;
       transition: 0.2s;
       border-radius: 999px;
     }
@@ -199,32 +286,30 @@
       width: 18px;
       left: 3px;
       bottom: 3px;
-      background-color: white;
+      background: #fff;
       transition: 0.2s;
       border-radius: 50%;
     }
 
-    input:checked + .slider { background-color: var(--navy); }
-    input:checked + .slider:before { transform: translateX(18px); }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(20px); }
 
-    .progress-top {
+    .metrics-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .metric-num {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.1;
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
     }
 
-    .metric-lbl {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .metric-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .metric-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
     .seen-row {
       display: flex;
@@ -235,15 +320,15 @@
     }
 
     .bar-track {
-      height: 6px;
-      background: #e5e7eb;
+      height: 7px;
+      background: var(--surface-3);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background: var(--navy);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       width: 0%;
       transition: width 0.25s ease;
     }
@@ -258,36 +343,21 @@
     }
 
     .history-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .h-title { font-size: 13px; font-weight: 600; }
+    .h-title { font-size: 13px; font-weight: 700; }
     .h-meta { font-size: 11.5px; color: var(--muted); }
 
     .pill {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      min-width: 38px;
+      min-width: 42px;
       text-align: center;
     }
 
-    .pill.good { background: var(--green-bg); color: #166534; }
-    .pill.mid { background: #fef3c7; color: #92400e; }
-    .pill.bad { background: var(--red-bg); color: #991b1b; }
-
-    .reset-link-wrap {
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+    .pill.good { background: var(--ok-bg); color: var(--ok); }
+    .pill.mid { background: var(--warn-bg); color: var(--warn); }
+    .pill.bad { background: var(--bad-bg); color: var(--bad); }
 
     /* Quiz screen */
     .quiz-topbar {
@@ -297,37 +367,24 @@
       gap: 8px;
       margin-bottom: 10px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
+      flex-wrap: wrap;
     }
-
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 0;
-    }
-
-    .back-btn:hover { color: var(--text); }
 
     .live-tally {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .dot-ok { color: var(--green); }
-    .dot-bad { color: var(--red); }
+    .ok-txt { color: var(--ok); }
+    .bad-txt { color: var(--bad); }
 
     .seg-bar {
       display: grid;
-      grid-template-columns: repeat(25, 1fr);
       gap: 3px;
       margin-bottom: 14px;
     }
@@ -335,33 +392,33 @@
     .seg {
       height: 5px;
       border-radius: 3px;
-      background: #e2e8f0;
+      background: var(--surface-3);
     }
 
-    .seg.done-ok { background: var(--green); }
-    .seg.done-bad { background: var(--red); }
-    .seg.current { background: var(--navy); }
+    .seg.ok { background: var(--ok); }
+    .seg.bad { background: var(--bad); }
+    .seg.cur { background: var(--accent); }
 
-    .q-badge {
+    .q-type-tag {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--navy-soft);
-      color: var(--navy);
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
-    .q-heading {
+    .q-title {
       font-size: 17px;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0 0 5px;
     }
 
-    .q-hint {
+    .q-sub {
       font-size: 12.5px;
       color: var(--muted);
       margin: 0 0 14px;
@@ -371,12 +428,12 @@
       width: 100%;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 12px 13px;
+      gap: 11px;
+      padding: 12px 14px;
       margin-bottom: 8px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 13.5px;
@@ -386,245 +443,401 @@
     }
 
     .opt-btn:hover:not(:disabled) {
-      border-color: #93c5fd;
-      background: #f8fbff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .opt-btn.picked {
-      border-color: var(--navy);
-      background: var(--navy-soft);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    .opt-btn.correct {
-      border-color: var(--green);
-      background: var(--green-bg);
-      color: #052e16;
+    .opt-btn.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
       font-weight: 600;
     }
 
-    .opt-btn.wrong {
-      border-color: var(--red);
-      background: var(--red-bg);
-      color: #450a0a;
+    .opt-btn.bad {
+      border-color: var(--bad);
+      background: var(--bad-bg);
     }
 
-    .letter-circle {
-      width: 22px;
-      height: 22px;
+    .circle-key {
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       flex-shrink: 0;
       margin-top: 1px;
-      background: #fff;
     }
 
-    .opt-btn.correct .letter-circle {
-      background: var(--green);
-      border-color: var(--green);
+    .opt-btn.ok .circle-key {
+      background: var(--ok);
+      border-color: var(--ok);
       color: #fff;
     }
 
-    .opt-btn.wrong .letter-circle {
-      background: var(--red);
-      border-color: var(--red);
+    .opt-btn.bad .circle-key {
+      background: var(--bad);
+      border-color: var(--bad);
       color: #fff;
     }
 
-    .match-box {
+    /* Reference-style Matching UI */
+    .sec-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+
+    .ref-list {
       display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .ref-row {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .match-item {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
       border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface-2);
+      font-size: 13px;
     }
 
-    .match-term {
+    .ref-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .concept-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 9px;
+    }
+
+    .concept-card.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .concept-card.bad {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+    }
+
+    .concept-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 13.5px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .match-sel {
-      width: 100%;
-      padding: 9px 10px;
+    .concept-letter {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .num-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .num-pick {
+      min-width: 36px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
     }
 
-    .match-sel.ok {
-      border-color: var(--green);
-      background: var(--green-bg);
-      font-weight: 600;
+    .num-pick:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    .match-sel.bad {
-      border-color: var(--red);
-      background: var(--red-bg);
+    .num-pick.picked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
-    .status-banner {
+    .num-pick.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .num-pick.bad {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+
+    .remain-bar {
+      width: 100%;
       margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+
+    .remain-bar.ready {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .banner {
+      margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
     }
 
-    .status-banner.ok { background: var(--green-bg); color: #14532d; }
-    .status-banner.bad { background: var(--red-bg); color: #7f1d1d; }
+    .banner.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .banner.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
 
     .nav-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-top: 12px;
+    }
+
+    .footer-tools {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
       margin-top: 14px;
     }
 
-    .hidden { display: none !important; }
-
-    .score-big {
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1;
-      margin: 8px 0 4px;
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- HOME / DASHBOARD VIEW -->
-    <section id="homeView">
-      <div class="kicker">ТЕСТҲОИ НАЗАРИЯИ ИҚТИСОДӢ • КУРСИ 1 (СФ 1)</div>
-      <h1>Тренажёри тестҳо аз иқтисод</h1>
-      <p class="lead">Дар ҳар давр 25 саволи тасодуфӣ. Ҷавоб фавран равшан мешавад: сабз — дуруст, сурх — хато. Дар охири давр аз 1 то 100 хол гузошта мешавад.</p>
+    <div class="top-bar">
+      <div class="brand-pill">НАЗАРИЯИ ИҚТИСОДӢ • КУРСИ 1 (СФ 1)</div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" id="themeBtn" type="button">🌙 Мавзӯъ</button>
+        <button class="icon-btn" id="newShuffleHomeBtn" type="button">🔀 Омехтаи нав</button>
+      </div>
+    </div>
 
-      <div id="unfinishedCard" class="card hidden">
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <h1>Тренажёри тестҳо аз иқтисод</h1>
+      <p class="lead">Саволҳо ва вариантҳо дар ҳар давр тасодуфӣ омехта мешаванд. Ҷавоб фавран сабз (дуруст) ё сурх (хато) нишон дода мешавад[span_20](start_span)[span_20](end_span)[span_21](start_span)[span_21](end_span).</p>
+
+      <div id="resumeCard" class="card hidden">
         <div class="card-title">Даври нотамом</div>
-        <div style="font-size: 14px; font-weight: 700;" id="unfinishedLabel"></div>
-        <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px;" id="unfinishedSub"></div>
-        <button class="primary-btn" id="resumeBtn" type="button">Идома додани давр</button>
+        <div style="font-weight:700; font-size:14px;" id="resumeTitle"></div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;" id="resumeMeta"></div>
+        <button class="primary-btn" id="resumeRoundBtn" type="button">Идома додани давр</button>
       </div>
 
       <div class="card">
-        <div class="card-title">КАДОМ САВОЛҲО ГИРИФТА ШАВАНД</div>
+        <div class="card-title">Кадом саволҳо гирифта шаванд[span_22](start_span)[span_22](end_span)</div>
         <div class="mode-grid" id="modeGrid">
           <button class="mode-btn active" data-mode="all" type="button">
             <span>Ҳама саволҳо</span>
-            <span class="mode-count" id="cntAll">0</span>
+            <span class="mode-count" id="cAll">0</span>
           </button>
           <button class="mode-btn" data-mode="single" type="button">
             <span>Як ҷавоб</span>
-            <span class="mode-count" id="cntSingle">0</span>
+            <span class="mode-count" id="cSingle">0</span>
           </button>
           <button class="mode-btn" data-mode="multi" type="button">
             <span>Чанд ҷавоб</span>
-            <span class="mode-count" id="cntMulti">0</span>
+            <span class="mode-count" id="cMulti">0</span>
           </button>
           <button class="mode-btn" data-mode="match" type="button">
             <span>Мувофиқкунӣ</span>
-            <span class="mode-count" id="cntMatch">0</span>
+            <span class="mode-count" id="cMatch">0</span>
           </button>
           <button class="mode-btn" data-mode="mistakes" type="button">
             <span>Хатоҳои ман</span>
-            <span class="mode-count" id="cntMistakes">0</span>
+            <span class="mode-count" id="cMistakes">0</span>
           </button>
+        </div>
+
+        <div class="size-pills" id="sizePills">
+          <span style="font-size:12px; color:var(--muted); align-self:center; margin-right:4px;">Миқдор:</span>
+          <button class="size-pill" data-size="10" type="button">10</button>
+          <button class="size-pill active" data-size="25" type="button">25</button>
+          <button class="size-pill" data-size="35" type="button">35</button>
+          <button class="size-pill" data-size="50" type="button">50</button>
         </div>
 
         <div class="toggle-row">
           <div>
             <div class="toggle-title">Аввал саволҳои нав</div>
-            <div class="toggle-sub" id="newOrderHint">То даме ки ҳамаи саволҳоро набинед, саволҳои нав меоянд.</div>
+            <div class="toggle-sub">То дидани ҳамаи саволҳо, саволҳои нав афзалият доранд[span_23](start_span)[span_23](end_span).</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="newFirstToggle" checked />
+            <input type="checkbox" id="tNewFirst" checked />
             <span class="slider"></span>
           </label>
         </div>
 
-        <button class="primary-btn" id="startRoundBtn" type="button">Оғози давр - 25 савол</button>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Омехта кардани вариантҳо ва мувофиқкунӣ</div>
+            <div class="toggle-sub">Тартиби вариантҳо ҳар дафъа дигаргун мешавад.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="tShuffleOpts" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Таймери вақт дар давр</div>
+            <div class="toggle-sub">Ҳисобкунаки вақт ҳангоми ҳалли тест.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="tTimer" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button class="primary-btn" id="startBtn" type="button">Оғози давр - 25 савол</button>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-title">ПЕШРАФТИ ШУМО</div>
-        <div class="progress-top">
-          <div>
-            <div class="metric-num" id="statRounds">0</div>
+        <div class="card-title">Пешрафти шумо[span_24](start_span)[span_24](end_span)</div>
+        <div class="metrics-3">
+          <div class="metric-box">
+            <div class="metric-num" id="mRounds">0</div>
             <div class="metric-lbl">давр гузашт</div>
           </div>
-          <div>
-            <div class="metric-num" id="statBest">—</div>
+          <div class="metric-box">
+            <div class="metric-num" id="mBest">—</div>
             <div class="metric-lbl">беҳтарин хол</div>
           </div>
-          <div>
-            <div class="metric-num" id="statAvg">—</div>
+          <div class="metric-box">
+            <div class="metric-num" id="mAvg">—</div>
             <div class="metric-lbl">миёнаи 5 охир</div>
           </div>
         </div>
         <div class="seen-row">
           <span>Саволҳо вохӯрда шуданд</span>
-          <span id="seenText">0 аз 0</span>
+          <span id="seenLabel">0 аз 0</span>
         </div>
         <div class="bar-track">
-          <div class="bar-fill" id="seenBar"></div>
+          <div class="bar-fill" id="seenFill"></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">ДАВРҲОИ ОХИР</div>
-        <div id="historyList">
-          <div style="font-size: 13px; color: var(--muted);">Ҳоло ягон давр ба анҷом нарасидааст.</div>
-        </div>
+        <div class="card-title">Даврҳои охир[span_25](start_span)[span_25](end_span)</div>
+        <div id="historyBox"></div>
       </div>
 
-      <div class="reset-link-wrap">
-        <button class="link-btn" id="resetStatsBtn" type="button">Тоза кардани омор</button>
+      <div class="footer-tools">
+        <button class="link-btn" id="exportBtn" type="button">Нусхабардории пешрафт (JSON)</button>
+        <button class="link-btn" id="resetBtn" type="button">Тоза кардани омор[span_26](start_span)[span_26](end_span)</button>
       </div>
     </section>
 
-    <!-- QUIZ ROUND VIEW -->
+    <!-- QUIZ VIEW -->
     <section id="quizView" class="hidden">
       <div class="quiz-topbar">
-        <button class="back-btn" id="backHomeBtn" type="button">← Ба аввал</button>
-        <span id="qCounterText">Саволи 1 аз 25</span>
+        <button class="icon-btn" id="homeBackBtn" type="button">← Ба аввал</button>
+        <span id="qPosLabel">Саволи 1 аз 25</span>
+        <span id="timerBadge" style="font-variant-numeric:tabular-nums;">⏱ 00:00</span>
         <div class="live-tally">
-          <span class="dot-ok">● <span id="liveOk">0</span></span>
-          <span class="dot-bad">● <span id="liveBad">0</span></span>
+          <span class="ok-txt">● <span id="tallyOk">0</span></span>
+          <span class="bad-txt">● <span id="tallyBad">0</span></span>
         </div>
       </div>
 
       <div class="seg-bar" id="segBar"></div>
 
-      <div class="card" id="qCard"></div>
+      <div class="card" id="questionCard"></div>
 
       <div class="nav-row">
-        <button class="secondary-btn" id="prevQBtn" type="button">← Қаблӣ</button>
-        <button class="primary-btn" style="width:auto; padding:10px 20px;" id="nextQBtn" type="button">Саволи навбатӣ →</button>
+        <button class="secondary-btn" id="prevBtn" type="button">← Қаблӣ</button>
+        <button class="secondary-btn" id="reshuffleCurrentBtn" type="button">🎲 Саволи дигар</button>
+        <button class="primary-btn" style="width:auto; padding:10px 18px;" id="nextBtn" type="button">Навбатӣ →</button>
       </div>
     </section>
 
-    <!-- ROUND SUMMARY VIEW -->
+    <!-- SUMMARY VIEW -->
     <section id="summaryView" class="hidden">
-      <div class="card" style="text-align:center; padding:24px 18px;">
-        <div class="kicker">ДАВР БА АНҶОМ РАСИД</div>
-        <div class="score-big" id="finalScore">0</div>
-        <div style="font-size:13px; color:var(--muted); margin-bottom:16px;" id="finalDetail"></div>
+      <div class="card" style="text-align:center; padding:26px 18px;">
+        <div class="card-title">Давр ба анҷом расид</div>
+        <div id="sumScore" style="font-size:44px; font-weight:900; line-height:1.1; margin:6px 0;">0</div>
+        <div id="sumSub" style="font-size:13px; color:var(--muted); margin-bottom:18px;"></div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button class="primary-btn" style="width:auto; padding:11px 20px;" id="againBtn" type="button">Даври нав - 25 савол</button>
-          <button class="secondary-btn" id="toHomeBtn" type="button">Ба саҳифаи асосӣ</button>
+          <button class="primary-btn" style="width:auto; padding:12px 22px;" id="nextRandomRoundBtn" type="button">Даври нав (дигар саволҳо)</button>
+          <button class="secondary-btn" id="backMainBtn" type="button">Саҳифаи асосӣ</button>
         </div>
       </div>
     </section>
@@ -1826,350 +2039,350 @@ $D) ҷангал
 Ҷавоби дуруст: A,B
 
 TYPE:3
-@1. Мафҳумҳоро мувофиқ намоед
+@1. Мувофиқати мафҳум ва соҳа ё тавсифи иқтисодиро муайян намоед
 $A) Микроиқтисод = Корхонаҳо
 $B) Макроиқтисод = Иқтисоди миллӣ
 $C) Мегаиқтисод = Иқтисодиёти ҷаҳон
 $D) Мезоиқтисод = Соҳаҳои алоҳидаи иқтисодӣ
 $E) Предмети меҳнат = Ҳамаи он чизеро, ки меҳнати инсон ба вай равона карда шудааст ва он асоси моддии маҳсулоти тайёрро ташкил медиҳад
 
-@2. Мафхумхоро мувофик намоед
+@2. Мувофиқати мафҳум ва таърифи онро муайян намоед
 $A) Воситаҳои меҳнат = Гурўҳи чизҳое мебошад, ки бо воситаи онҳо ба предметҳои меҳнат таъсир расонида мешавад
 $B) Предмети меҳнат = Ҳамаи он чизеро, ки меҳнати инсон ба вай равона карда шудааст ва он асоси моддии маҳсулоти тайёрро ташкил медиҳад
 $C) Меҳнат = Амалиёти бошуурона ва мақсадноки одамон, ки тавассути он неъматҳоро ба даст оварда талаботҳои худро қонеъ мегардонад
 $D) Истеҳсолот = Раванди ба вуҷуд овардани неъматҳои моддӣ ва ѓайримоддӣ
 $E) Дар низоми иқтисоди бозорӣ = Нархро бозор муайян мекунад
 
-@3. Мафҳумҳоро мувофиқ намоед
+@3. Мувофиқати мактабҳои иқтисодӣ ва ғояҳои онҳоро муайян намоед
 $A) Меркантелистон = Рушди ҷомеа аз ҳисоби тиҷорат
 $B) Физиократҳо = Рушди ҷомеа аз ҳисоби хоҷагии қишлоқ
 $C) Маржиналистон = Манфиатнокии интиҳоии маҳсулотҳо
 $D) Классикон = Қонунҳои арзиш
 $E) Арзиш = Меҳнати дар мол таҷассумгардида
 
-@4. Мафҳумҳоро бо ҳам мувофиқа кунед
+@4. Мувофиқати мафҳумҳои иқтисодиро муайян намоед
 $A) Арзиш = Меҳнати дар мол таҷассумгардида
 $B) Пул = Моли махсусест, ки эквиваленти тамоми молҳо шуда метавонад
 $C) Макроиқтисод = Қисми назарияи иктисодӣ, ки муаммоҳои иқисодиро дар сатҳи давлат меомўзад
 $D) Нарх = Ифодаи пулии арзиши мол аст
 $E) Соҳибкории истеҳсолӣ = Ба тавлиди молу хизматҳо машғул аст
 
-@5. Мафҳумҳоро мувофиқ намоед
+@5. Мувофиқати низомҳо ва хусусиятҳои онҳоро муайян намоед
 $A) Дар низоми иқтисоди бозорӣ = Нархро бозор муайян мекунад
 $B) Дар низоми иқтисоди маъмурию фармонфармоӣ = Истеҳсолоти маҳсулот новобаста аз ҳаҷми талабот роҳандозӣ мешавад
 $C) Дар хоҷагии натуралӣ = Воситаҳои истеҳсолот ба худи истеҳсолкунанда тааллуқ доранд
 $D) Дар истеҳсолоти молии сотсиалистӣ = Мол тавассути меҳнати дастаҷамъона истеҳсол мешавад
 $E) Назарияи иқтисодӣ = Илме, ки қонун ва категорияҳои иқтисодиро меомӯзад
 
-@6. Мафҳумҳоро мувофиқ намоед
+@6. Мувофиқати категорияҳои иқтисодиро муайян намоед
 $A) Назарияи иқтисодӣ = Илме, ки қонун ва категорияҳои иқтисодиро меомӯзад
 $B) Арзиш = Меҳнати дар мол таҷассумёфтаро меноманд
 $C) Нарх = Арзиши бо пул ифодаёфтаи молро меноманд
 $D) Истеъмолот = Раванди қонеъ сохтани талаботҳоро меноманд
 $E) Моликияти давлатӣ = Моликиятест, ки дар асоси маблағгузории давлат ва ё мусодираи молу мулк аз тарафи давлат ба вуҷуд меояд
 
-@7. Мафҳумҳоро мувофиқ намоед
+@7. Мувофиқати марҳилаҳои такрористеҳсолро муайян намоед
 $A) Истеҳсолот = Раванди ба вуҷуд овардани молу хизматҳоро меноманд
 $B) Тақсимот = Раванде мебошад, ки маҳсулоти истеҳсолшударо ба воҳидҳои гуногун расонидан аст
 $C) Мубодила = Доду гирифти ду субъекти бозорро меноманд (ивазкунанда)
 $D) Истеъмолот = Раванди қонеъ сохтани талаботҳоро меноманд
 $E) Меҳнат = Амалиёти бошуурона ва мақсадноки одамон, ки тавассути он неъматҳоро ба даст оварда талаботҳои худро қонеъ мегардонад
 
-@8. Мафҳумҳоро бо ҳам мувофиқа кунед
+@8. Мувофиқати намудҳои захира ва низомро муайян намоед
 $A) Моддӣ = Сарватҳои табиат, замин, сармоя, ашё
 $B) Меҳнатӣ = Аҳолии дорои қобилияти корӣ
 $C) Молиявӣ = Воситаҳои пулӣ, қоѓазҳои қимматнок, заёмҳо
 $D) Иттилоотӣ = Ахборот, маводи рақамӣ, донишҳои андўхташуда
 $E) Суннатӣ = Низоме, ки дар он муносибатҳои иќтисодӣ ќафомонда буда ќувваҳои истеҳсолӣ низ дар сатҳи пастанд
 
-@9. Мафҳумҳоро мувофиқ намоед
+@9. Мувофиқати таснифоти моликиятро муайян намоед
 $A) Тибќи шакли азонихудкунӣ = Моликияти инфиродӣ, моликияти коллективӣ, моликияти давлатӣ
 $B) Тибќи шакли ҳуќуќии моликият = Хусусӣ, давлатӣ
 $C) Тибќи объекти моликият = Маҳсулот, захираҳои табиат (воситаҳои истеҳсолот), воситаҳои пулӣ ва ѓайра
 $D) Тибќи субъекти моликият = Моликияти шаҳрвандони алоҳида, коллектив, гурўҳ, оила, давлат ва ѓайра
 $E) Дар хоҷагии натуралӣ = Воситаҳои истеҳсолот ба худи истеҳсолкунанда тааллуқ доранд
 
-@10. Мафҳумҳоро бо ҳам мувофиқа кунед
+@10. Мувофиқати вазифаҳои пулро муайян намоед
 $A) Ченаки арзиш = Бо ёрии пул арзиши тамоми молҳо муайян карда мешавад
 $B) Воситаи муомилот = Ҳангоми хариду фурӯши мол ва хизматҳо
 $C) Воситаи пардохт = Музди меҳнат, коммуналӣ, фоизи қарз ва ғайра
 $D) Воситаи андӯхт = Дар ҳолати кушодани суратҳисоб, пасандоз ва ғайра
 $E) Соҳибкории тиҷоратӣ = Ба хариду фурӯши моли тайёр машғул аст
 
-@11. Мафҳумҳоро мувофиқ намоед
+@11. Мувофиқати мутафаккирон ва равияҳои иқтисодиро муайян намоед
 $A) Франсуа Кенэ = Физиократҳо
 $B) Карл Менгер = Маржинализм
 $C) Карл Маркс = Марксизм
 $D) Антуан Монкретьен = Меркантелизм
 $E) Адам Смит = Классикӣ
 
-@12. Мафҳумҳоро бо ҳам мувофиқа кунед.
+@12. Мувофиқати мисол ва сатҳи иқтисодро муайян намоед
 $A) Пастшавии нархи нафт дар бозори ҷаҳонӣ идома дорад = Мегаиқтисод
 $B) Маҷмӯи маҳсулоти дохилӣ дар соли ҷорӣ нисбат ба соли гузашта 10% афзоиш ёфтааст = Макроиқтисодӣ
 $C) Нишондиҳандаҳои ҷамъбастии фирмаи “Ширин” дар соли ҷорӣ қаноатбахш набуд = Микроиқтисод
 $D) Ҳаҷми истеҳсоли картошка нисбат ба солҳои пештара 1% коҳиш ёфтааст = Мезоиқтисод
 $E) Соҳибкории тиҷоратӣ = Ба хариду фурӯши моли тайёр машғул аст
 
-@13. Мафҳумҳоро мувофиқ намоед
+@13. Мувофиқати мактабҳои иқтисодӣ ва тавсифашонро муайян намоед
 $A) Классикӣ = Асоси рушди иқтисодиро истеҳсоли ҷамъиятӣ ва меҳнати маҳсулдеҳ (арзиши изофа) ташкил дода, он аз ҷониби «Дасти ноаён» идора карда мешавад
 $B) Физиократҳо = Асоси рушди ва рифоҳи инсониятро истеҳсолоти кишоварзӣ ташкил намуда, кишоварзон неруи муҳимтарини истеҳсолии ҷомеа мебошанд
 $C) Меркантелистон = Инкишоф додани соҳаи муомилот яъне савдои тиҷорат, ҳимояи табақаҳои савдогарон ва сиёсати ҳимоятгароӣ (протекционистӣ)
 $D) Ҷаҳони қадим = Тарзу услуби ташкили хонадорию хоҷагидорӣ
 $E) Молиявӣ = Воситаҳои пулӣ, қоғазҳои қиматнок
 
-@14. Мафҳумҳоро мувофиқ намоед
+@14. Мувофиқати гурӯҳҳои захираҳоро муайян намоед
 $A) Иттилоотӣ = Ахборот, маълумоти рақамӣ, дониш
 $B) Молиявӣ = Воситаҳои пулӣ, қоғазҳои қиматнок
 $C) Моддӣ = Сарвати табиат, замин, сармоя
 $D) Меҳнатӣ = Аҳолии дорои қобилияти корӣ
 $E) Воситаи муомилот = Ҳангоми хариду фурӯши мол ва хизматҳо
 
-@15. Мафҳумҳоро мувофиқ оред
+@15. Мувофиқати низомҳои иқтисодиро муайян намоед
 $A) Нақшавӣ = Низоми иќтисодиест, ки дар он аксарияти корхонаҳо моликияти давлат буда, фаъолияташон тибќи фармоишоти наќшавии давлатӣ ташкил мешавад
 $B) Суннатӣ = Низоми иќтисодиест, ки дар он муносибатҳои иќтисодӣ ќафомонда буда, ќувваҳои истеҳсолӣ ҳам дар сатҳи пасти инкишоф мебошанд
 $C) Бозорӣ = Низоми иќтисодиест, ки дар он муаммоҳои асосии иќтисодии ҷомеа дар асоси амали унсурҳои механизми бозорӣ ҳал карда мешаванд
 $D) Омехта = Низоми иќтисодиест, ки дар нимаи дуюми асри XX пеш омад; давлат ва сектори хусусӣ дар истеҳсолот, таќсимот, мубодила ва истеъмоли кулли захираҳо, неъматҳову хизматҳо наќши муҳим мебозанд
 $E) Воситаи пардохт = Пардохти музди меҳнат, хизматрасонии коммуналӣ, фоизи қарз ва ғайра
 
-@16.Мафҳумҳоро мувофиқ оред.
+@16. Мувофиқати самтҳои таҳлилро муайян намоед
 $A) Ташкили фаъолияти истеҳсолӣ = Микроиқтисод
 $B) Ташкили фаъолияти иқтисодии байналхалқӣ = Мегаиқтисод
 $C) Таҳлили буҷети давлатӣ = Макроиқтисод
 $D) Ташкили фаъолияти агросаноатӣ = Мезоиқтисод
 $E) Предмети меҳнат = Ҳамаи он чизеро, ки меҳнати инсон ба вай равона карда шудааст ва он асоси моддии маҳсулоти тайёрро ташкил медиҳад
 
-@17. Мафҳумҳоро мувофиқа кунед;
+@17. Мувофиқати захираҳои иқтисодиро муайян намоед
 $A) Захираҳои моддӣ = Ҳамаи воситаҳои истеҳсолоте мебошанд, ки худашон маҳсули истеҳсолотанд ва дар фаъолияти минбаъдаи одамон барои тавлиди неъматҳо ва хизматҳо истифода мешаванд
 $B) Захираҳои меҳнатӣ = Ҳамон ҳиссаи аҳолии мамлакат аст, ки ќобилияти меҳнат кардан дорад ва онро ќувваи коргарӣ низ меноманд
 $C) Захираҳои молиявӣ = Маблаѓҳои пулие мебошанд, ки ҷомеа барои раванди истеҳсолот ҷудо мекунад (инвеститсия, қоѓазҳои қимматнок, андозҳо, пасандоз, вом)
 $D) Захираҳои иттилоотӣ = Тамоми маълумотҳое мебошанд, ки барои фаъолияти истеҳсолоти автоматӣ ва ќабули ќарорҳои идоравӣ истифода мешаванд
 $E) Предмети меҳнат = Ҳамаи он чизеро, ки меҳнати инсон ба вай равона карда шудааст ва он асоси моддии маҳсулоти тайёрро ташкил медиҳад
 
-@18. Мафҳумҳоро мувофиқ намоед
+@18. Мувофиқати шаклҳои амалигардонии моликиятро муайян намоед
 $A) Аз худ кардан = Соҳиби моликият будан аст, ки имкон медиҳад ҳамаи амалҳо нисбати молу мулк дар чорчўбаи ќонун анҷом дода шаванд (тӯҳфа, фурўш, гарав, иҷора ва ѓайра)
 $B) Тасарруф = Азхудкунии нопурраи моликият аст; соҳибкунанда намояндаи соҳибмулк буда, тибќи шарту шароити муайянкардаи ӯ фаъолият менамояд
 $C) Истифода кардан = Воќеан тибќи таъиноти чиз истифодабарии моликият аст; шакли амалишавии соҳибӣ мебошад
 $D) Идора кардан = Ќабули ќарор аз тарафи соҳибмулк ва ё намояндаи ӯ оид ба истифодаи объекти моликият
 $E) Воситаи муомилот = Ҳангоми хариду фурӯши мол ва хизматҳо
 
-@19. Мафҳумҳоро мувофиқ намоед
+@19. Мувофиқати шаклҳои моликиятро муайян намоед
 $A) Моликияти инфиродӣ = Чизҳои истеъмолӣ ва воситаҳои оддии истеҳсолот, ки аз тарафи шахс ва ё оила аз худ, тасарруф, идора ва истифода мешаванд
 $B) Моликияти хусусӣ = Воситаҳои истеҳсолот, ки мансуб ба шахс буда, истифодааш бо ҷалби меҳнати кироя асос ёфтааст
 $C) Моликияти гурӯҳӣ = Моликиятест, ки дар асоси муттаҳидсозии чизу чораи гурӯҳи одамон ташкил шудааст (масалан, ширкатҳои саҳомӣ)
 $D) Моликияти давлатӣ = Моликиятест, ки дар асоси маблаѓгузории давлат ва ё мусодираи молу мулк аз тарафи давлат ба вуҷуд меояд
 $E) Соҳибкории молиявӣ = Ба хариду фурӯш дар биржаҳои фондӣ ва амалиёти молиявӣ машғул аст
 
-@20. Мафҳумҳоро мувофиқ намоед
+@20. Мувофиқати вазифа ва субъектҳои иқтисодиро муайян намоед
 $A) Андозро меситонад = Давлат
 $B) Андозро месупорад = Даромадгирандагон
 $C) Мол бавуҷуд меорад = Истеҳсолкунанда
 $D) Мол хариду фурӯш мешавад = Бозор
 $E) Соҳибкории истеҳсолӣ = Ба тавлиди молу хизматҳо машғул аст
 
-@21. Мафҳумҳоро мувофиқ намоед
+@21. Мувофиқати намудҳои соҳибкориро муайян намоед
 $A) Соҳибкории истеҳсолӣ = Ба тавлиди молу хизматҳо машғул аст
 $B) Соҳибкории тиҷоратӣ = Ба хариду фурӯши моли тайёр машғул аст
 $C) Соҳибкории молиявӣ = Ба хариду фурӯш дар биржаҳои фондӣ ва амалиёти пулию қарзӣ машғул аст
 $D) Соҳибкории миёнаравӣ = Ба маслиҳатдиҳӣ, миёнаравӣ ва таҳлилҳои фаъолияти истеҳсолию тиҷоратӣ машғул аст
 $E) Воситаи муомилот = Ҳангоми хариду фурӯши мол ва хизматҳо
 
-@22. Мафҳумҳоро мувофиқ намоед
+@22. Мувофиқати вазифаҳои пул ва мисолҳоро муайян намоед
 $A) Ченаки арзиш = Бо ёрии пул арзиши тамоми молҳо муайян карда мешавад
 $B) Воситаи муомилот = Ҳангоми хариду фурӯши мол ва хизматҳо
 $C) Воситаи пардохт = Музди меҳнат, коммуналӣ, фоизи қарз ва ғайра
 $D) Воситаи андӯхт = Дар ҳолати кушодани суратҳисоб, пасандоз ва ғайра
 $E) Пулҳои ҷаҳонӣ = Дар муносибатҳои тиҷоратии беруна амалӣ карда мешавад
 
-@23. Мафҳумҳоро мувофиқ намоед
+@23. Мувофиқати мафҳумҳои бозорро муайян намоед
 $A) Тақозо = Миқдори молу хизматҳоро меноманд, ки дар давраи муайяни вақт бо нархҳои муайян аз ҷониби харидорон талаб карда/харида мешавад
 $B) Арза = Миқдори молу хизматҳоро меноманд, ки дар давраи муайяни вақт бо нархҳои муайян аз ҷониби истеҳсолкунандагон ба бозор пешниҳод мешавад
 $C) Рақобат = Маҷмӯи чорабиниҳо ва рақобати байни субъектҳо барои ба даст овардани фоида ва баланд бардоштани сифати маҳсулот бо ҷалби муштариён
 $D) Нарх = Ифодаи пулии арзиши молро меноманд
 $E) Суннатӣ = Шакли хоҷагидории анъанавӣ ва ҷамоатӣ
 
-@24. Мафҳумҳоро мувофиқ намоед
+@24. Мувофиқати амал ва навъи фаъолиятро муайян намоед
 $A) Фурўши моли тайёр = Тиҷоратӣ
 $B) Тавлиди мол = Истеҳсолот
 $C) Фурўши коғазҳои ќиматнок = Молиявӣ
 $D) Аудити беруна = Таҳлили фаъолияти хоҷагидорӣ
 $E) Нарх = Ифодаи пулии арзиши молро меноманд
 
-@25. Мафҳумҳоро мувофиқ намоед
+@25. Мувофиқати мафҳумҳои назарияи иқтисодиро муайян намоед
 $A) Ќонуни иќтисодӣ = Ҳамон намуди муносибатҳои истеҳсолӣ мебошад, ки хислати устувор дошта ба тарзи мунтазам такрор меёбад
 $B) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро меноманд, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
 $C) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 $D) Физиократҳо = Таълимоти иќтисодиест, ки зери мафҳуми сарват молро дар назар дошта манбаи онро кишоварзӣ мешуморад
 $E) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 
-@26. Мафҳумҳоро мувофиқ намоед
+@26. Мувофиқати мафҳумҳои асосиро муайян намоед
 $A) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $B) Усули назарияи иќтисод = Тарз, роҳ ва воситаҳои таҳќиќи равандҳои иќтисодӣ мебошад
 $C) Имконоти истеҳсолии ҷомеа = Миќдори неъмотҳо ва хизматҳое мебошад, ки бо истифодаи захираҳои маҳдуди иќтисодӣ истеҳсол карда мешаванд
 $D) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 $E) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 
-@27. Мафҳумҳоро мувофиқ намоед
-$A) Вазифаи маърифатии назарияи иқтисодӣ = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
+@27. Мувофиқати вазифа ва мактабҳои иқтисодиро муайян намоед
+$A) Вазифаи маърифатии назарияи иқтсодӣ = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
 $B) Фаъолияти соҳибкорӣ = Фаъолияти мақсаднок ва ташаббускоронаи инсон буда, дар асоси таваккал ташкил меёбад ва мақсад аз он гирифтани фоида мебошад
 $C) Ќонуни иќтисодӣ = Ҳамон намуди муносибатҳои истеҳсолӣ мебошад, ки хислати устувор дошта ба тарзи мунтазам такрор меёбад
 $D) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
 $E) Маржинализм = Мактаби иќтисодие мебошад, ки равандҳои иќтисодиро дар асоси бузургиҳои интиҳоӣ бо назардошти ҳолати рӯҳии инсон маънидод мекунад
 
-@28. Мафҳумҳоро мувофиқ намоед
+@28. Мувофиқати мафҳумҳои макро ва микроро муайян намоед
 $A) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $B) Усули назарияи иќтисод = Тарз, роҳ ва воситаҳои таҳќиќи равандҳои иќтисодӣ мебошад
 $C) Физиократҳо = Таълимоти иќтисодиест, ки зери мафҳуми сарват молро дар назар дошта манбаи онро кишоварзӣ мешуморад
 $D) Имконоти истеҳсолии ҷомеа = Миќдори неъмотҳо ва хизматҳое мебошад, ки бо истифодаи захираҳои маҳдуди иќтисодӣ истеҳсол карда мешаванд
 $E) Муносибатҳои истеҳсолӣ = Муносибатҳое мебошанд, ки байни одамон оид ба истеҳсол, таќсим, мубодила ва истеъмоли неъматҳои моддию маънавӣ ва хадамот ба вуҷуд меоянд
 
-@29. Мафҳумҳоро мувофиқ намоед
+@29. Мувофиқати шаклҳои истеҳсолотро муайян намоед
 $A) Истеҳсолот = Раванди ба вуҷуд овардани неъматҳои моддӣ ва хизматҳое мебошад, ки барои мавҷудият ва инкишофи инсон заруранд
 $B) Истеҳсолоти ѓайримоддӣ = Соҳаҳое, ки бо истеҳсоли хизматҳои ѓайримоддӣ ва бавуҷудории арзишҳои маънавӣ алоќаманданд
 $C) Ќонуни иќтисодӣ = Ҳамон намуди муносибатҳои истеҳсолӣ мебошад, ки хислати устувор дошта ба тарзи мунтазам такрор меёбад
 $D) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 $E) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 
-@30. Мафҳумҳоро мувофиқ намоед
+@30. Мувофиқати категорияҳои иқтисодиро муайян намоед
 $A) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $B) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
 $C) Вазифаи маърифатии назарияи иќтисод = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
 $D) Физиократҳо = Таълимоти иќтисодиест, ки зери мафҳуми сарват молро дар назар дошта манбаи онро кишоварзӣ мешуморад
 $E) Муносибатҳои истеҳсолӣ (васеъ) = Муносибатҳое мебошанд, ки байни одамон оид ба истеҳсол, таќсим, мубодила ва истеъмоли неъматҳои моддию маънавӣ ва хадамот ба вуҷуд меоянд
 
-@31. Мафҳумҳоро мувофиқ намоед
+@31. Мувофиқати мактабҳо ва омилҳои табииро муайян намоед
 $A) Маржинализм = Мактаби иќтисодие мебошад, ки равандҳои иќтисодиро дар асоси бузургиҳои интиҳоӣ бо назардошти ҳолати рӯҳии инсон маънидод мекунад
 $B) Истеҳсолот = Раванди ба вуҷуд овардани неъматҳои моддӣ ва хизматҳое мебошад, ки барои мавҷудият ва инкишофи инсон заруранд
 $C) Фаъолияти соҳибкорӣ = Фаъолияти мақсаднок ва ташаббускоронаи инсон буда, дар асоси таваккал ташкил меёбад ва мақсад аз он гирифтани фоида мебошад
 $D) Зери мафҳуми замин = Ҳамаи захираҳои табиӣ дар назар дошта мешаванд (заминҳои корам, ҷангал, канданиҳои фоиданок, захираҳои об ва ѓайра)
 $E) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 
-@32. Мафҳумҳоро мувофиқ намоед
+@32. Мувофиқати таҳлили иқтисодиро муайян намоед
 $A) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 $B) Усули назарияи иќтисод = Тарз, роҳ ва воситаҳои таҳќиќи равандҳои иќтисодӣ мебошад
 $C) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
 $D) Истеҳсолот = Раванди ба вуҷуд овардани неъматҳои моддӣ ва хизматҳое мебошад, ки барои мавҷудият ва инкишофи инсон заруранд
 $E) Фаъолияти соҳибкорӣ = Фаъолияти мақсаднок ва ташаббускоронаи инсон буда, дар асоси таваккал ташкил меёбад ва мақсад аз он гирифтани фоида мебошад
 
-@33. Мафҳумҳоро мувофиқ намоед
+@33. Мувофиқати вазифа ва имконоти истеҳсолиро муайян намоед
 $A) Вазифаи маърифатии назарияи иќтисод = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
 $B) Фаъолияти хоҷагидорӣ = Фаъолияти иќтисодиест, ки маќсад аз он ба роҳ мондани истеҳсоли мол ва ё хизмат мебошад
 $C) Ќонуни иќтисодӣ = Ҳамон намуди муносибатҳои истеҳсолӣ мебошад, ки хислати устувор дошта ба тарзи мунтазам такрор меёбад
 $D) Имконоти истеҳсолии ҷомеа = Миќдори неъмотҳо ва хизматҳое мебошад, ки бо истифодаи захираҳои маҳдуди иќтисодӣ истеҳсол карда мешаванд
 $E) Физиократҳо = Таълимоти иќтисодиест, ки зери мафҳуми сарват молро дар назар дошта манбаи онро кишоварзӣ мешуморад
 
-@34. Мафҳумҳоро мувофиқ намоед
+@34. Мувофиқати соҳа ва категорияҳоро муайян намоед
 $A) Истеҳсолоти ѓайримоддӣ = Соҳаҳое, ки бо истеҳсоли хизматҳои ѓайримоддӣ ва бавуҷудории арзишҳои маънавӣ алоќаманданд
 $B) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 $C) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $D) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 $E) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 
-@35. Мафҳумҳоро мувофиқ намоед
+@35. Мувофиқати мактабҳо ва омилҳоро муайян намоед
 $A) Маржинализм = Мактаби иќтисодие мебошад, ки равандҳои иќтисодиро дар асоси бузургиҳои интиҳоӣ бо назардошти ҳолати рӯҳии инсон маънидод мекунад
 $B) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 $C) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $D) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $E) Зери мафҳуми замин = Ҳамаи захираҳои табиӣ дар назар дошта мешаванд (заминҳои корам, ҷангал, канданиҳои фоиданок, захираҳои об ва ѓайра)
 
-@36. Мафҳумҳоро мувофиқ намоед
+@36. Мувофиқати мафҳумҳои хоҷагидориро муайян намоед
 $A) Вазифаи маърифатии назарияи иќтисод = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
 $B) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
-$C) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
+$C) Муносибатҳои истеҳсолӣ = Муносибатҳои одамонро меноманд, ки дар ҷараёни истеҳсолот, таќсимот, мубодила ва истеъмоли неъматҳои моддӣ ба амал меояд
 $D) Фаъолияти хоҷагидорӣ = Фаъолияти иќтисодиест, ки маќсад аз он ба роҳ мондани истеҳсоли мол ва ё хизмат мебошад
 $E) Физиократҳо = Таълимоти иќтисодиест, ки зери мафҳуми сарват молро дар назар дошта манбаи онро кишоварзӣ мешуморад
 
-@37. Мафҳумҳоро мувофиқ намоед
+@37. Мувофиқати қонун ва усулро муайян намоед
 $A) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $B) Ќонуни иќтисодӣ = Ҳамон намуди муносибатҳои истеҳсолӣ мебошад, ки хислати устувор дошта ба тарзи мунтазам такрор меёбад
 $C) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 $D) Усули назарияи иќтисод = Тарз, роҳ ва воситаҳои таҳќиќи равандҳои иќтисодӣ мебошад
 $E) Зери мафҳуми замин = Ҳамаи захираҳои табиӣ дар назар дошта мешаванд (заминҳои корам, ҷангал, канданиҳои фоиданок, захираҳои об ва ѓайра)
 
-@38. Мафҳумҳоро мувофиқ намоед
+@38. Мувофиқати мафҳумҳои фаъолиятро муайян намоед
 $A) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 $B) Фаъолияти соҳибкорӣ = Фаъолияти мақсаднок ва ташаббускоронаи инсон буда, дар асоси таваккал ташкил меёбад ва мақсад аз он гирифтани фоида мебошад
 $C) Имконоти истеҳсолии ҷомеа = Миќдори неъмотҳо ва хизматҳое мебошад, ки бо истифодаи захираҳои маҳдуди иќтисодӣ истеҳсол карда мешаванд
 $D) Микроиќтисод = Муносибатҳои иќтисодӣ дар сатҳи корхона, фирма ҳамчун ячейкаи ибтидоии фаъолият таҳлил карда мешавад
 $E) Маржинализм = Мактаби иќтисодие мебошад, ки равандҳои иќтисодиро дар асоси бузургиҳои интиҳоӣ бо назардошти ҳолати рӯҳии инсон маънидод мекунад
 
-@39. Мафҳумҳоро мувофиқ намоед
+@39. Мувофиқати соҳа ва таҳлилро муайян намоед
 $A) Истеҳсолоти ѓайримоддӣ = Соҳаҳое, ки бо истеҳсоли хизматҳои ѓайримоддӣ ва бавуҷудории арзишҳои маънавӣ алоќаманданд
 $B) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 $C) Фаъолияти хоҷагидорӣ = Фаъолияти иќтисодиест, ки маќсад аз он ба роҳ мондани истеҳсоли мол ва ё хизмат мебошад
 $D) Истеҳсолот = Раванди ба вуҷуд овардани неъматҳои моддӣ ва хизматҳое мебошад, ки барои мавҷудият ва инкишофи инсон заруранд
 $E) Меркантелизм = Мактаби иќтисодие мебошад, ки сарвати ҷомеаро ҳамчун пул ва манбаи онро тиҷорат маънидод мекард
 
-@40. Мафҳумҳоро мувофиқ намоед
+@40. Мувофиқати муносибатҳо ва равияҳоро муайян намоед
 $A) Муносибатҳои истеҳсолӣ = Муносибатҳое мебошанд, ки байни одамон оид ба истеҳсол, таќсим, мубодила ва истеъмоли неъматҳои моддию маънавӣ ва хадамот ба вуҷуд меоянд
 $B) Зери мафҳуми замин = Ҳамаи захираҳои табиӣ дар назар дошта мешаванд (заминҳои корам, ҷангал, канданиҳои фоиданок, захираҳои об ва ѓайра)
 $C) Вазифаи маърифатии назарияи иќтисод = Аъзоёни ҷомеаро бо донишҳои иќтисодӣ мусаллаҳ менамояд
 $D) Маржинализм = Мактаби иќтисодие мебошад, ки равандҳои иќтисодиро дар асоси бузургиҳои интиҳоӣ бо назардошти ҳолати рӯҳии инсон маънидод мекунад
 $E) Макроиќтисод = Муносибатҳоеро таҳлил мекунад, ки ба фаъолияти иќтисоди миллӣ ва соҳаҳои бузурги он алоќаманд аст
 
-@41. Мафҳумҳоро мувофиқ намоед
+@41. Мувофиқати равандҳои моликиятро муайян намоед
 $A) Ѓайридавлатигардонии моликият = Раванди дигаргунсозии асосҳои иќтисодии ҷомеа мебошад, ки дар он тадриҷан мавќеи моликияти давлатӣ дар иќтисодиёт заиф гардонида мешавад
 $B) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $C) Субъекти моликият = Ҳамаи онҳое, ки ба доираи муносибати моликиятдорӣ ҷалб мешаванд
 $D) Хоҷагидории молӣ = Чунин хоҷагидориест, ки натиҷааш (маҳсулот ё хизмат) барои мубодила (хариду фурӯш) таъин шудааст
 $E) Мол = Маҳсулоти меҳнат мебошад, ки на барои истеъмоли шахсии истеҳсолкунанда, балки барои дар бозор фурӯхтан истеҳсол карда мешавад
 
-@42. Мафҳумҳоро мувофиқ намоед
+@42. Мувофиқати арзиш ва пулро муайян намоед
 $A) Арзиш = Меҳнати ҷамъиятие, ки дар мол таҷассум ёфтааст
 $B) Арзиши мубодилавӣ = Таносуби миќдорие, ки як арзиши истеъмолӣ ба арзиши истеъмолии дигар иваз мешавад
 $C) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $D) Пул = Моли махсусест, ки барои молҳои дигар ҳамчун эквиваленти умумӣ хизмат мекунад
 $E) Истеъмол = Раванди истифодаи натиҷаи истеҳсолот барои ќонеъсозии талаботи муайян аст
 
-@43. Мафҳумҳоро мувофиқ намоед
+@43. Мувофиқати нарх, талабот ва моликиятро муайян намоед
 $A) Нарх = Ифодаи пулии арзиши мол аст
 $B) Милликунонӣ = Ба нафъи давлат мусодира кардан ва хариди шаклҳои дигари моликият
 $C) Талабот = Эҳтиёҷотест, ки аз фаъолияти ҳаётии инсон бармеояд ва дорои намудҳои гуногун мебошад
 $D) Захираҳои молиявӣ = Воситаҳои пулиеро ифода мекунад, ки ҷомеа барои ташаккул ва таҷдиди истеҳсолот равона месозад
 $E) Мол = Маҳсулоти меҳнат мебошад, ки на барои истеъмоли шахсии истеҳсолкунанда, балки барои дар бозор фурӯхтан истеҳсол карда мешавад
 
-@44. Мафҳумҳоро мувофиқ намоед
+@44. Мувофиқати шаклҳои моликият ва мубодиларо муайян намоед
 $A) Милликунонӣ = Ба нафъи давлат мусодира кардан ва хариди шаклҳои дигари моликият
 $B) Моликияти гурӯҳӣ = Моликиятест, ки дар асоси муттаҳидсозии чизу чораи гурӯҳи одамон ташкил шудааст
 $C) Субъекти моликият = Ҳамаи онҳое, ки ба доираи муносибати моликиятдорӣ ҷалб мешаванд
 $D) Пул = Моли махсусест, ки барои молҳои дигар ҳамчун эквиваленти умумӣ хизмат мекунад
 $E) Хоҷагидории молӣ = Чунин хоҷагидориест, ки натиҷааш (маҳсулот ё хизмат) барои мубодила (хариду фурӯш) таъин шудааст
 
-@45. Мафҳумҳоро мувофиқ намоед
+@45. Мувофиқати хусусиятҳои молро муайян намоед
 $A) Арзиши истеъмолӣ = Хусусияти молро, ки ягон талаботи шахсро ќонеъ месозад, меноманд
 $B) Арзиши мубодилавӣ = Таносуби миќдорие, ки як арзиши истеъмолӣ ба арзиши истеъмолии дигар иваз мешавад
 $C) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $D) Арзиш = Меҳнати ҷамъиятие, ки дар мол таҷассум ёфтааст
 $E) Мол = Маҳсулоти меҳнат мебошад, ки на барои истеъмоли шахсии истеҳсолкунанда, балки барои дар бозор фурӯхтан истеҳсол карда мешавад
 
-@46. Мафҳумҳоро мувофиқ намоед
+@46. Мувофиқати мафҳумҳои иқтисодиро муайян намоед
 $A) Истеъмол = Раванди истифодаи натиҷаи истеҳсолот барои ќонеъсозии талаботи муайян аст
 $B) Ѓайридавлатигардонии моликият = Раванди дигаргунсозии асосҳои иќтисодии ҷомеа мебошад, ки дар он тадриҷан мавќеи моликияти давлатӣ дар иќтисодиёт заиф гардонида мешавад
 $C) Нарх = Ифодаи пулии арзиши мол аст
 $D) Захираҳои молиявӣ = Воситаҳои пулиеро ифода мекунад, ки ҷомеа барои ташаккул ва таҷдиди истеҳсолот равона месозад
 $E) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 
-@47. Мафҳумҳоро мувофиқ намоед
+@47. Мувофиқати категорияҳои хоҷагидориро муайян намоед
 $A) Моликияти гурӯҳӣ = Моликиятест, ки дар асоси муттаҳидсозии чизу чораи гурӯҳи одамон ташкил шудааст
 $B) Меҳнат = Фаъолияти бошуурона ва маќсадноки инсонро меноманд
 $C) Захираҳои молиявӣ = Воситаҳои пулиеро ифода мекунад, ки ҷомеа барои ташаккул ва таҷдиди истеҳсолот равона месозад
 $D) Талабот = Эҳтиёҷотест, ки аз фаъолияти ҳаётии инсон бармеояд ва дорои намудҳои гуногун мебошад
 $E) Хоҷагидории молӣ = Чунин хоҷагидориест, ки натиҷааш (маҳсулот ё хизмат) барои мубодила (хариду фурӯш) таъин шудааст
 
-@48. Мафҳумҳоро мувофиқ намоед
+@48. Мувофиқати истилоҳҳои иқтисодиро муайян намоед
 $A) Милликунонӣ = Ба нафъи давлат мусодира кардан ва хариди шаклҳои дигари моликият
 $B) Истеъмол = Раванди истифодаи натиҷаи истеҳсолот барои ќонеъсозии талаботи муайян аст
 $C) Субъекти моликият = Ҳамаи онҳое, ки ба доираи муносибати моликиятдорӣ ҷалб мешаванд
 $D) Нарх = Ифодаи пулии арзиши мол аст
 $E) Арзиши мубодилавӣ = Таносуби миќдорие, ки як арзиши истеъмолӣ ба арзиши истеъмолии дигар иваз мешавад
 
-@49. Мафҳумҳоро мувофиқ намоед
+@49. Мувофиқати объект, арзиш ва молро муайян намоед
 $A) Объекти моликият = Ҳамаи он чизе, ки нисбаташ муносибати моликиятдорӣ ба вуҷуд меояд
 $B) Арзиш = Меҳнати ҷамъиятие, ки дар мол таҷассум ёфтааст
 $C) Моликият = Шакли таърихан муайяни аз онихудкунии неъматҳои моддӣ ва пеш аз ҳама воситаҳои истеҳсолот мебошад
 $D) Пул = Моли махсусест, ки барои молҳои дигар ҳамчун эквиваленти умумӣ хизмат мекунад
 $E) Мол = Маҳсулоти меҳнат мебошад, ки на барои истеъмоли шахсии истеҳсолкунанда, балки барои дар бозор фурӯхтан истеҳсол карда мешавад
 
-@50. Мафҳумҳоро мувофиқ намоед
+@50. Мувофиқати мафҳумҳои моликият ва мубодиларо муайян намоед
 $A) Объекти моликият = Ҳамаи он чизе, ки нисбаташ муносибати моликиятдорӣ ба вуҷуд меояд
 $B) Арзиши истеъмолӣ = Хусусияти молро, ки ягон талаботи шахсро ќонеъ месозад, меноманд
 $C) Хоҷагидории молӣ = Чунин хоҷагидориест, ки натиҷааш (маҳсулот ё хизмат) барои мубодила (хариду фурӯш) таъин шудааст
@@ -2177,23 +2390,22 @@ $D) Ѓайридавлатигардонии моликият = Раванди �
 $E) Моликияти гурӯҳӣ = Моликиятест, ки дар асоси муттаҳидсозии чизу чораи гурӯҳи одамон ташкил шудааст
 `;
 
-    const ROUND_SIZE = 25;
-    const STORAGE_KEY = "econ_trenajor_v1";
+    const STORAGE_KEY = "econ_trenajor_pro_v2";
 
     function parseQuestions(raw) {
-      const all = [];
-      let currentType = null;
+      const list = [];
+      let curType = null;
       const lines = raw.split(/\r?\n/);
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
         if (line.startsWith("TYPE:")) {
-          currentType = line;
+          curType = line;
           continue;
         }
         if (line.startsWith("@")) {
-          const uid = `${currentType}__${line}`;
+          const uid = `${curType}__${line}`;
           const prompt = line.replace(/^@\d+\.\s*/, "");
           const options = [];
           let answers = [];
@@ -2201,17 +2413,17 @@ $E) Моликияти гурӯҳӣ = Моликиятест, ки дар асо
           let j = i + 1;
           while (j < lines.length && !lines[j].trim().startsWith("@") && !lines[j].trim().startsWith("TYPE:")) {
             const sub = lines[j].trim();
-            if (currentType === "TYPE:3") {
+            if (curType === "TYPE:3") {
               if (sub.startsWith("$")) {
                 const body = sub.slice(1).trim();
                 const m = body.match(/^([A-E])\)\s*(.+)$/);
                 if (m) {
-                  const eqIdx = m[2].indexOf("=");
-                  if (eqIdx !== -1) {
+                  const eq = m[2].indexOf("=");
+                  if (eq !== -1) {
                     options.push({
                       key: m[1],
-                      left: m[2].slice(0, eqIdx).trim(),
-                      right: m[2].slice(eqIdx + 1).trim()
+                      left: m[2].slice(0, eq).trim(),
+                      right: m[2].slice(eq + 1).trim()
                     });
                   }
                 }
@@ -2231,68 +2443,59 @@ $E) Моликияти гурӯҳӣ = Моликиятест, ки дар асо
             j++;
           }
 
-          if (currentType === "TYPE:1") {
-            all.push({ uid, kind: "single", badge: "ЯК ҶАВОБ", prompt, options, answers });
-          } else if (currentType === "TYPE:2") {
-            all.push({ uid, kind: "multi", badge: "ЧАНД ҶАВОБ", prompt, options, answers });
-          } else if (currentType === "TYPE:3") {
-            all.push({
-              uid,
-              kind: "match",
-              badge: "МУВОФИҚКУНӢ",
-              prompt,
-              pairs: options,
-              rightChoices: options.map(o => ({ key: o.key, text: o.right }))
-            });
+          if (curType === "TYPE:1") {
+            list.push({ uid, kind: "single", tag: "ЯК ҶАВОБ", prompt, options, answers });
+          } else if (curType === "TYPE:2") {
+            list.push({ uid, kind: "multi", tag: "ЧАНД ҶАВОБ", prompt, options, answers });
+          } else if (curType === "TYPE:3") {
+            list.push({ uid, kind: "match", tag: "МУВОФИҚКУНӢ", prompt, pairs: options });
           }
           i = j - 1;
         }
       }
-      return all;
+      return list;
     }
 
-    const ALL_QUESTIONS = parseQuestions(RAW_DATA);
-    const Q_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.uid, q]));
+    const ALL_Q = parseQuestions(RAW_DATA);
+    const Q_BY_ID = Object.fromEntries(ALL_Q.map(q => [q.uid, q]));
 
-    let db = {
+    let state = {
+      theme: "light",
       mode: "all",
+      roundSize: 25,
       newFirst: true,
+      shuffleOpts: true,
+      timerEnabled: true,
       seenIds: [],
       mistakeIds: [],
       history: [],
-      unfinished: null // { mode, ids, idx, results: { [uid]: boolean }, picks: { [uid]: any } }
+      unfinished: null
     };
 
-    let activeRound = null;
+    let active = null;
+    let timerInterval = null;
 
-    function loadDB() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          db = { ...db, ...parsed };
-          db.seenIds = Array.isArray(db.seenIds) ? db.seenIds : [];
-          db.mistakeIds = Array.isArray(db.mistakeIds) ? db.mistakeIds : [];
-          db.history = Array.isArray(db.history) ? db.history : [];
+          const d = JSON.parse(raw);
+          state = { ...state, ...d };
+          state.seenIds = Array.isArray(state.seenIds) ? state.seenIds : [];
+          state.mistakeIds = Array.isArray(state.mistakeIds) ? state.mistakeIds : [];
+          state.history = Array.isArray(state.history) ? state.history : [];
         }
       } catch (_) {}
+      document.documentElement.setAttribute("data-theme", state.theme || "light");
     }
 
-    function saveDB() {
+    function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (_) {}
     }
 
-    function getPool(mode) {
-      if (mode === "single") return ALL_QUESTIONS.filter(q => q.kind === "single");
-      if (mode === "multi") return ALL_QUESTIONS.filter(q => q.kind === "multi");
-      if (mode === "match") return ALL_QUESTIONS.filter(q => q.kind === "match");
-      if (mode === "mistakes") return ALL_QUESTIONS.filter(q => db.mistakeIds.includes(q.uid));
-      return ALL_QUESTIONS;
-    }
-
-    function shuffle(arr) {
+    function shuffleArr(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -2301,7 +2504,15 @@ $E) Моликияти гурӯҳӣ = Моликиятест, ки дар асо
       return a;
     }
 
-    function modeLabel(mode) {
+    function getPool(mode) {
+      if (mode === "single") return ALL_Q.filter(q => q.kind === "single");
+      if (mode === "multi") return ALL_Q.filter(q => q.kind === "multi");
+      if (mode === "match") return ALL_Q.filter(q => q.kind === "match");
+      if (mode === "mistakes") return ALL_Q.filter(q => state.mistakeIds.includes(q.uid));
+      return ALL_Q;
+    }
+
+    function modeName(mode) {
       return {
         all: "Ҳама саволҳо",
         single: "Як ҷавоб",
@@ -2311,435 +2522,573 @@ $E) Моликияти гурӯҳӣ = Моликиятест, ки дар асо
       }[mode] || "Ҳама саволҳо";
     }
 
+    function buildQuestionPresentation(q) {
+      if (q.kind === "single" || q.kind === "multi") {
+        const opts = state.shuffleOpts ? shuffleArr(q.options) : [...q.options];
+        return { kind: q.kind, opts };
+      }
+      // For TYPE:3 match: each pair has key (A..E), left, right.
+      // Right definitions are numbered 1..N (in shuffled order if shuffleOpts is on).
+      const defs = state.shuffleOpts ? shuffleArr(q.pairs) : [...q.pairs];
+      const numberedDefs = defs.map((p, idx) => ({
+        num: idx + 1,
+        origKey: p.key,
+        text: p.right
+      }));
+      const concepts = state.shuffleOpts ? shuffleArr(q.pairs) : [...q.pairs];
+      return { kind: "match", concepts, numberedDefs };
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      const badge = document.getElementById("timerBadge");
+      if (!state.timerEnabled || !active) {
+        badge.classList.add("hidden");
+        return;
+      }
+      badge.classList.remove("hidden");
+      badge.textContent = `⏱ ${formatTime(active.elapsedSec || 0)}`;
+      timerInterval = setInterval(() => {
+        if (!active) return;
+        active.elapsedSec = (active.elapsedSec || 0) + 1;
+        badge.textContent = `⏱ ${formatTime(active.elapsedSec)}`;
+      }, 1000);
+    }
+
     function renderHome() {
+      stopTimer();
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("summaryView").classList.add("hidden");
 
-      document.getElementById("cntAll").textContent = ALL_QUESTIONS.length;
-      document.getElementById("cntSingle").textContent = ALL_QUESTIONS.filter(q => q.kind === "single").length;
-      document.getElementById("cntMulti").textContent = ALL_QUESTIONS.filter(q => q.kind === "multi").length;
-      document.getElementById("cntMatch").textContent = ALL_QUESTIONS.filter(q => q.kind === "match").length;
-      document.getElementById("cntMistakes").textContent = db.mistakeIds.length;
+      document.getElementById("cAll").textContent = ALL_Q.length;
+      document.getElementById("cSingle").textContent = ALL_Q.filter(q => q.kind === "single").length;
+      document.getElementById("cMulti").textContent = ALL_Q.filter(q => q.kind === "multi").length;
+      document.getElementById("cMatch").textContent = ALL_Q.filter(q => q.kind === "match").length;
+      document.getElementById("cMistakes").textContent = state.mistakeIds.length;
 
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === db.mode);
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === state.mode);
       });
 
-      document.getElementById("newFirstToggle").checked = Boolean(db.newFirst);
+      document.querySelectorAll(".size-pill").forEach(p => {
+        p.classList.toggle("active", Number(p.dataset.size) === Number(state.roundSize));
+      });
 
-      const pool = getPool(db.mode);
-      const size = Math.min(ROUND_SIZE, pool.length || ROUND_SIZE);
-      document.getElementById("startRoundBtn").textContent =
-        pool.length === 0 ? "Дар ин гурӯҳ савол нест" : `Оғози давр - ${size} савол`;
-      document.getElementById("startRoundBtn").disabled = pool.length === 0;
+      document.getElementById("tNewFirst").checked = Boolean(state.newFirst);
+      document.getElementById("tShuffleOpts").checked = Boolean(state.shuffleOpts);
+      document.getElementById("tTimer").checked = Boolean(state.timerEnabled);
 
-      // Unfinished card
-      const uCard = document.getElementById("unfinishedCard");
-      if (db.unfinished && Array.isArray(db.unfinished.ids) && db.unfinished.ids.length > 0) {
-        const ansCount = Object.keys(db.unfinished.results || {}).length;
-        if (ansCount < db.unfinished.ids.length) {
-          uCard.classList.remove("hidden");
-          document.getElementById("unfinishedLabel").textContent =
-            `${modeLabel(db.unfinished.mode)} • ${db.unfinished.ids.length} савол`;
-          document.getElementById("unfinishedSub").textContent =
-            `Ҷавоб дода шуд: ${ansCount} аз ${db.unfinished.ids.length}`;
+      const pool = getPool(state.mode);
+      const n = Math.min(state.roundSize, pool.length || state.roundSize);
+      const startBtn = document.getElementById("startBtn");
+      startBtn.disabled = pool.length === 0;
+      startBtn.textContent = pool.length === 0
+        ? "Дар ин гурӯҳ савол нест"
+        : `Оғози давр - ${n} савол`;
+
+      const resCard = document.getElementById("resumeCard");
+      if (state.unfinished && Array.isArray(state.unfinished.ids) && state.unfinished.ids.length > 0) {
+        const doneN = Object.keys(state.unfinished.results || {}).length;
+        if (doneN < state.unfinished.ids.length) {
+          resCard.classList.remove("hidden");
+          document.getElementById("resumeTitle").textContent =
+            `${modeName(state.unfinished.mode)} • ${state.unfinished.ids.length} савол`;
+          document.getElementById("resumeMeta").textContent =
+            `Ҷавоб дода шуд: ${doneN} аз ${state.unfinished.ids.length}`;
         } else {
-          db.unfinished = null;
-          saveDB();
-          uCard.classList.add("hidden");
+          state.unfinished = null;
+          saveState();
+          resCard.classList.add("hidden");
         }
       } else {
-        uCard.classList.add("hidden");
+        resCard.classList.add("hidden");
       }
 
-      // Stats
-      const roundsCount = db.history.length;
-      document.getElementById("statRounds").textContent = roundsCount;
-      if (roundsCount > 0) {
-        const scores = db.history.map(h => h.score);
-        const best = Math.max(...scores);
-        const last5 = scores.slice(0, 5);
-        const avg = Math.round(last5.reduce((a, b) => a + b, 0) / last5.length);
-        document.getElementById("statBest").textContent = best;
-        document.getElementById("statAvg").textContent = avg;
+      const rCount = state.history.length;
+      document.getElementById("mRounds").textContent = rCount;
+      if (rCount > 0) {
+        const sc = state.history.map(x => x.score);
+        document.getElementById("mBest").textContent = Math.max(...sc);
+        const last5 = sc.slice(0, 5);
+        document.getElementById("mAvg").textContent = Math.round(last5.reduce((a, b) => a + b, 0) / last5.length);
       } else {
-        document.getElementById("statBest").textContent = "—";
-        document.getElementById("statAvg").textContent = "—";
+        document.getElementById("mBest").textContent = "—";
+        document.getElementById("mAvg").textContent = "—";
       }
 
-      const seenTotal = new Set(db.seenIds).size;
-      const allTotal = ALL_QUESTIONS.length;
-      document.getElementById("seenText").textContent = `${seenTotal} аз ${allTotal}`;
-      document.getElementById("seenBar").style.width = `${allTotal ? Math.round((seenTotal / allTotal) * 100) : 0}%`;
+      const seenCount = new Set(state.seenIds).size;
+      const totCount = ALL_Q.length;
+      document.getElementById("seenLabel").textContent = `${seenCount} аз ${totCount}`;
+      document.getElementById("seenFill").style.width = `${totCount ? Math.round((seenCount / totCount) * 100) : 0}%`;
 
-      // History
-      const hList = document.getElementById("historyList");
-      if (db.history.length === 0) {
-        hList.innerHTML = `<div style="font-size:13px; color:var(--muted);">Ҳоло ягон давр ба анҷом нарасидааст.</div>`;
+      const histBox = document.getElementById("historyBox");
+      if (state.history.length === 0) {
+        histBox.innerHTML = `<div style="font-size:13px; color:var(--muted);">Ҳоло ягон давр ба анҷом нарасидааст.</div>`;
       } else {
-        hList.innerHTML = db.history.slice(0, 8).map(item => {
-          const pillClass = item.score >= 75 ? "good" : (item.score >= 50 ? "mid" : "bad");
+        histBox.innerHTML = state.history.slice(0, 8).map(h => {
+          const cls = h.score >= 75 ? "good" : (h.score >= 50 ? "mid" : "bad");
           return `
             <div class="history-item">
               <div>
-                <div class="h-title">${item.label} • ${item.total} савол</div>
-                <div class="h-meta">${item.dateStr} • Дуруст: ${item.correct} аз ${item.total}</div>
+                <div class="h-title">${h.label} • ${h.total} савол</div>
+                <div class="h-meta">${h.dateStr} • Дуруст: ${h.correct}/${h.total}</div>
               </div>
-              <div class="pill ${pillClass}">${item.score}</div>
+              <div class="pill ${cls}">${h.score}</div>
             </div>
           `;
         }).join("");
       }
     }
 
-    function startNewRound() {
-      const pool = getPool(db.mode);
+    function createRound(modeOverride) {
+      const m = modeOverride || state.mode;
+      const pool = getPool(m);
       if (pool.length === 0) return;
 
-      const seenSet = new Set(db.seenIds);
-      let orderedIds;
-      if (db.newFirst) {
-        const unseen = shuffle(pool.filter(q => !seenSet.has(q.uid)).map(q => q.uid));
-        const seen = shuffle(pool.filter(q => seenSet.has(q.uid)).map(q => q.uid));
-        orderedIds = [...unseen, ...seen];
+      const seenSet = new Set(state.seenIds);
+      let candidateIds;
+      if (state.newFirst) {
+        const fresh = shuffleArr(pool.filter(q => !seenSet.has(q.uid)).map(q => q.uid));
+        const old = shuffleArr(pool.filter(q => seenSet.has(q.uid)).map(q => q.uid));
+        candidateIds = [...fresh, ...old];
       } else {
-        orderedIds = shuffle(pool.map(q => q.uid));
+        candidateIds = shuffleArr(pool.map(q => q.uid));
       }
 
-      const ids = orderedIds.slice(0, Math.min(ROUND_SIZE, orderedIds.length));
-      activeRound = {
-        mode: db.mode,
+      const ids = candidateIds.slice(0, Math.min(state.roundSize, candidateIds.length));
+      const presentations = {};
+      ids.forEach(id => {
+        presentations[id] = buildQuestionPresentation(Q_BY_ID[id]);
+      });
+
+      active = {
+        mode: m,
         ids,
+        presentations,
         idx: 0,
+        elapsedSec: 0,
         results: {},
         picks: {}
       };
-      db.unfinished = activeRound;
-      saveDB();
-      openQuizScreen();
+      state.unfinished = active;
+      saveState();
+      openQuiz();
     }
 
-    function resumeRound() {
-      if (!db.unfinished) return;
-      activeRound = db.unfinished;
-      openQuizScreen();
-    }
-
-    function openQuizScreen() {
+    function openQuiz() {
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("summaryView").classList.add("hidden");
       document.getElementById("quizView").classList.remove("hidden");
+      startTimer();
       renderQuestion();
     }
 
-    function recordResult(uid, isCorrect) {
-      activeRound.results[uid] = isCorrect;
-
-      if (!db.seenIds.includes(uid)) {
-        db.seenIds.push(uid);
-      }
-
+    function saveResult(uid, isCorrect) {
+      active.results[uid] = isCorrect;
+      if (!state.seenIds.includes(uid)) state.seenIds.push(uid);
       if (isCorrect) {
-        db.mistakeIds = db.mistakeIds.filter(id => id !== uid);
-      } else if (!db.mistakeIds.includes(uid)) {
-        db.mistakeIds.push(uid);
+        state.mistakeIds = state.mistakeIds.filter(id => id !== uid);
+      } else if (!state.mistakeIds.includes(uid)) {
+        state.mistakeIds.push(uid);
       }
-
-      db.unfinished = activeRound;
-      saveDB();
+      state.unfinished = active;
+      saveState();
     }
 
     function renderQuestion() {
-      const total = activeRound.ids.length;
-      const idx = activeRound.idx;
-      const uid = activeRound.ids[idx];
-      const q = Q_MAP[uid];
-      const alreadyAnswered = Object.prototype.hasOwnProperty.call(activeRound.results, uid);
+      const total = active.ids.length;
+      const idx = active.idx;
+      const uid = active.ids[idx];
+      const q = Q_BY_ID[uid];
+      const pres = active.presentations[uid];
+      const isDone = Object.prototype.hasOwnProperty.call(active.results, uid);
 
-      document.getElementById("qCounterText").textContent = `Саволи ${idx + 1} аз ${total}`;
+      document.getElementById("qPosLabel").textContent = `Саволи ${idx + 1} аз ${total}`;
+      const resArr = Object.values(active.results);
+      document.getElementById("tallyOk").textContent = resArr.filter(Boolean).length;
+      document.getElementById("tallyBad").textContent = resArr.filter(v => v === false).length;
 
-      const resVals = Object.values(activeRound.results);
-      document.getElementById("liveOk").textContent = resVals.filter(Boolean).length;
-      document.getElementById("liveBad").textContent = resVals.filter(v => v === false).length;
-
-      // Segmented bar
       const segBar = document.getElementById("segBar");
       segBar.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
-      segBar.innerHTML = activeRound.ids.map((id, i) => {
-        let cls = "seg";
-        if (Object.prototype.hasOwnProperty.call(activeRound.results, id)) {
-          cls += activeRound.results[id] ? " done-ok" : " done-bad";
-        } else if (i === idx) {
-          cls += " current";
+      segBar.innerHTML = active.ids.map((id, i) => {
+        if (Object.prototype.hasOwnProperty.call(active.results, id)) {
+          return `<div class="seg ${active.results[id] ? "ok" : "bad"}"></div>`;
         }
-        return `<div class="${cls}"></div>`;
+        return `<div class="seg ${i === idx ? "cur" : ""}"></div>`;
       }).join("");
 
-      const card = document.getElementById("qCard");
+      const card = document.getElementById("questionCard");
       card.innerHTML = "";
 
-      const badge = document.createElement("div");
-      badge.className = "q-badge";
-      badge.textContent = q.badge;
-      card.appendChild(badge);
+      const tag = document.createElement("div");
+      tag.className = "q-type-tag";
+      tag.textContent = q.tag;
+      card.appendChild(tag);
 
       const h2 = document.createElement("h2");
-      h2.className = "q-heading";
+      h2.className = "q-title";
       h2.textContent = q.prompt;
       card.appendChild(h2);
 
-      const hint = document.createElement("p");
-      hint.className = "q-hint";
-      if (q.kind === "single") hint.textContent = "Як вариантро интихоб кунед.";
-      else if (q.kind === "multi") hint.textContent = "Вариантҳои дурустро қайд кунед ва «Санҷидан»-ро пахш кунед.";
-      else hint.textContent = "Барои ҳар як мафҳум таърифи мувофиқро интихоб кунед ва «Санҷидан»-ро пахш кунед.";
-      card.appendChild(hint);
+      const sub = document.createElement("p");
+      sub.className = "q-sub";
+      if (q.kind === "single") sub.textContent = "Як вариантро интихоб кунед.";
+      else if (q.kind === "multi") sub.textContent = "Вариантҳои дурустро интихоб карда, «Санҷидан»-ро пахш кунед.";
+      else sub.textContent = "Барои ҳар як мафҳум рақами варианти мувофиқро интихоб кунед[span_27](start_span)[span_27](end_span).";
+      card.appendChild(sub);
 
       if (q.kind === "single") {
-        const picked = activeRound.picks[uid] || null;
-        q.options.forEach(opt => {
+        const pickedKey = active.picks[uid] || null;
+        pres.opts.forEach(opt => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt-btn";
-          btn.disabled = alreadyAnswered;
+          btn.disabled = isDone;
 
-          if (alreadyAnswered) {
-            if (q.answers.includes(opt.key)) btn.classList.add("correct");
-            else if (picked === opt.key) btn.classList.add("wrong");
+          if (isDone) {
+            if (q.answers.includes(opt.key)) btn.classList.add("ok");
+            else if (pickedKey === opt.key) btn.classList.add("bad");
           }
 
-          btn.innerHTML = `<span class="letter-circle">${opt.key}</span><span>${opt.text}</span>`;
+          btn.innerHTML = `<span class="circle-key">${opt.key}</span><span>${opt.text}</span>`;
           btn.addEventListener("click", () => {
-            if (alreadyAnswered) return;
-            activeRound.picks[uid] = opt.key;
-            const ok = q.answers.includes(opt.key);
-            recordResult(uid, ok);
+            if (isDone) return;
+            active.picks[uid] = opt.key;
+            saveResult(uid, q.answers.includes(opt.key));
             renderQuestion();
           });
           card.appendChild(btn);
         });
 
-        if (alreadyAnswered) {
-          const ok = activeRound.results[uid];
-          const banner = document.createElement("div");
-          banner.className = `status-banner ${ok ? "ok" : "bad"}`;
-          banner.textContent = ok ? "Дуруст!" : `Хато. Ҷавоби дуруст: ${q.answers.join(", ")}.`;
-          card.appendChild(banner);
+        if (isDone) {
+          const ok = active.results[uid];
+          const ban = document.createElement("div");
+          ban.className = `banner ${ok ? "ok" : "bad"}`;
+          ban.textContent = ok ? "✓ Дуруст!" : `✕ Хато. Ҷавоби дуруст: ${q.answers.join(", ")}.`;
+          card.appendChild(ban);
         }
       } else if (q.kind === "multi") {
-        const pickedSet = new Set(activeRound.picks[uid] || []);
-        q.options.forEach(opt => {
+        const pickedSet = new Set(active.picks[uid] || []);
+        pres.opts.forEach(opt => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt-btn";
-          btn.disabled = alreadyAnswered;
+          btn.disabled = isDone;
 
-          if (!alreadyAnswered && pickedSet.has(opt.key)) {
-            btn.classList.add("picked");
-          }
-          if (alreadyAnswered) {
-            const isRight = q.answers.includes(opt.key);
-            if (isRight) btn.classList.add("correct");
-            else if (pickedSet.has(opt.key)) btn.classList.add("wrong");
+          if (!isDone && pickedSet.has(opt.key)) btn.classList.add("picked");
+          if (isDone) {
+            if (q.answers.includes(opt.key)) btn.classList.add("ok");
+            else if (pickedSet.has(opt.key)) btn.classList.add("bad");
           }
 
-          btn.innerHTML = `<span class="letter-circle">${opt.key}</span><span>${opt.text}</span>`;
+          btn.innerHTML = `<span class="circle-key">${opt.key}</span><span>${opt.text}</span>`;
           btn.addEventListener("click", () => {
-            if (alreadyAnswered) return;
+            if (isDone) return;
             if (pickedSet.has(opt.key)) pickedSet.delete(opt.key);
             else pickedSet.add(opt.key);
-            activeRound.picks[uid] = [...pickedSet];
-            db.unfinished = activeRound;
-            saveDB();
+            active.picks[uid] = [...pickedSet];
+            state.unfinished = active;
+            saveState();
             renderQuestion();
           });
           card.appendChild(btn);
         });
 
-        if (!alreadyAnswered) {
-          const checkBtn = document.createElement("button");
-          checkBtn.type = "button";
-          checkBtn.className = "secondary-btn";
-          checkBtn.textContent = "Санҷидан";
-          checkBtn.addEventListener("click", () => {
+        if (!isDone) {
+          const chk = document.createElement("button");
+          chk.type = "button";
+          chk.className = "secondary-btn";
+          chk.style.marginTop = "6px";
+          chk.textContent = "Санҷидан";
+          chk.addEventListener("click", () => {
             const exp = [...q.answers].sort();
             const got = [...pickedSet].sort();
             const ok = exp.length === got.length && exp.every((v, i) => v === got[i]);
-            recordResult(uid, ok);
+            saveResult(uid, ok);
             renderQuestion();
           });
-          card.appendChild(checkBtn);
+          card.appendChild(chk);
         } else {
-          const ok = activeRound.results[uid];
-          const banner = document.createElement("div");
-          banner.className = `status-banner ${ok ? "ok" : "bad"}`;
-          banner.textContent = ok ? "Дуруст!" : `Хато. Ҷавобҳои дуруст: ${q.answers.join(", ")}.`;
-          card.appendChild(banner);
+          const ok = active.results[uid];
+          const ban = document.createElement("div");
+          ban.className = `banner ${ok ? "ok" : "bad"}`;
+          ban.textContent = ok ? "✓ Дуруст!" : `✕ Хато. Ҷавобҳои дуруст: ${q.answers.join(", ")}.`;
+          card.appendChild(ban);
         }
       } else if (q.kind === "match") {
-        const curMap = activeRound.picks[uid] || {};
-        const box = document.createElement("div");
-        box.className = "match-box";
+        // Reference-style: ВАРИАНТЫ (1..N) above, ПОНЯТИЯ (A..E) with 1..N buttons below[span_28](start_span)[span_28](end_span)
+        const varLabel = document.createElement("div");
+        varLabel.className = "sec-label";
+        varLabel.textContent = "ВАРИАНТҲО";
+        card.appendChild(varLabel);
 
-        q.pairs.forEach(p => {
-          const item = document.createElement("div");
-          item.className = "match-item";
+        const refList = document.createElement("div");
+        refList.className = "ref-list";
+        pres.numberedDefs.forEach(d => {
+          const r = document.createElement("div");
+          r.className = "ref-row";
+          r.innerHTML = `<span class="ref-num">${d.num}</span><span>${d.text}</span>`;
+          refList.appendChild(r);
+        });
+        card.appendChild(refList);
 
-          const term = document.createElement("div");
-          term.className = "match-term";
-          term.textContent = `${p.key}) ${p.left}`;
+        const conLabel = document.createElement("div");
+        conLabel.className = "sec-label";
+        conLabel.textContent = "МАФҲУМҲО";
+        card.appendChild(conLabel);
 
-          const sel = document.createElement("select");
-          sel.className = "match-sel";
-          sel.disabled = alreadyAnswered;
+        const picksMap = active.picks[uid] || {}; // { [conceptKey]: chosenNum }
+        const totalPairs = pres.concepts.length;
 
-          const ph = document.createElement("option");
-          ph.value = "";
-          ph.textContent = "— Интихоб кунед —";
-          sel.appendChild(ph);
+        pres.concepts.forEach(con => {
+          const chosenNum = picksMap[con.key] || null;
+          const rightDef = pres.numberedDefs.find(d => d.origKey === con.key);
+          const expectedNum = rightDef ? rightDef.num : null;
+          const isPairOk = isDone ? (chosenNum === expectedNum) : null;
 
-          q.rightChoices.forEach(rc => {
-            const o = document.createElement("option");
-            o.value = rc.key;
-            o.textContent = `${rc.key}1) ${rc.text}`;
-            if (curMap[p.key] === rc.key) o.selected = true;
-            sel.appendChild(o);
+          const box = document.createElement("div");
+          box.className = "concept-card";
+          if (isDone) box.classList.add(isPairOk ? "ok" : "bad");
+
+          const head = document.createElement("div");
+          head.className = "concept-head";
+          head.innerHTML = `<span class="concept-letter">${con.key}</span><span>${con.left}</span>`;
+          box.appendChild(head);
+
+          const numRow = document.createElement("div");
+          numRow.className = "num-btns";
+
+          pres.numberedDefs.forEach(d => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "num-pick";
+            b.disabled = isDone;
+            b.textContent = String(d.num);
+
+            if (!isDone && chosenNum === d.num) {
+              b.classList.add("picked");
+            }
+            if (isDone) {
+              if (d.num === expectedNum) b.classList.add("ok");
+              else if (chosenNum === d.num) b.classList.add("bad");
+            }
+
+            b.addEventListener("click", () => {
+              if (isDone) return;
+              active.picks[uid] = { ...(active.picks[uid] || {}), [con.key]: d.num };
+              state.unfinished = active;
+              saveState();
+              renderQuestion();
+            });
+
+            numRow.appendChild(b);
           });
 
-          if (alreadyAnswered) {
-            sel.classList.add(curMap[p.key] === p.key ? "ok" : "bad");
-          }
-
-          sel.addEventListener("change", () => {
-            activeRound.picks[uid] = { ...(activeRound.picks[uid] || {}), [p.key]: sel.value };
-            db.unfinished = activeRound;
-            saveDB();
-          });
-
-          item.appendChild(term);
-          item.appendChild(sel);
-          box.appendChild(item);
+          box.appendChild(numRow);
+          card.appendChild(box);
         });
 
-        card.appendChild(box);
+        const matchedCount = pres.concepts.filter(c => Boolean((active.picks[uid] || {})[c.key])).length;
+        const rem = totalPairs - matchedCount;
 
-        if (!alreadyAnswered) {
-          const checkBtn = document.createElement("button");
-          checkBtn.type = "button";
-          checkBtn.className = "secondary-btn";
-          checkBtn.textContent = "Санҷидани мувофиқат";
-          checkBtn.addEventListener("click", () => {
-            const mapNow = activeRound.picks[uid] || {};
-            const ok = q.pairs.every(p => mapNow[p.key] === p.key);
-            recordResult(uid, ok);
+        if (!isDone) {
+          const remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "remain-bar" + (rem === 0 ? " ready" : "");
+          remBtn.textContent = rem > 0
+            ? `Боқӣ монд мувофиқ кардан: ${rem}`
+            : "Санҷидани мувофиқат ✓";
+          remBtn.disabled = rem > 0;
+          remBtn.addEventListener("click", () => {
+            const nowMap = active.picks[uid] || {};
+            const allRight = pres.concepts.every(c => {
+              const target = pres.numberedDefs.find(d => d.origKey === c.key);
+              return target && nowMap[c.key] === target.num;
+            });
+            saveResult(uid, allRight);
             renderQuestion();
           });
-          card.appendChild(checkBtn);
+          card.appendChild(remBtn);
         } else {
-          const ok = activeRound.results[uid];
-          const banner = document.createElement("div");
-          banner.className = `status-banner ${ok ? "ok" : "bad"}`;
-          banner.textContent = ok
-            ? "Ҳамаи мувофиқатҳо дурустанд!"
-            : "Хато. Мувофиқатҳои дуруст: " + q.pairs.map(p => `${p.key} → ${p.key}1`).join(", ");
-          card.appendChild(banner);
+          const ok = active.results[uid];
+          const ban = document.createElement("div");
+          ban.className = `banner ${ok ? "ok" : "bad"}`;
+          const keyStr = pres.concepts.map(c => {
+            const t = pres.numberedDefs.find(d => d.origKey === c.key);
+            return `${c.key}→${t ? t.num : "?"}`;
+          }).join(", ");
+          ban.textContent = ok
+            ? "✓ Ҳамаи мувофиқатҳо дуруст интихоб шуданд!"
+            : `✕ Хато. Мувофиқатҳои дуруст: ${keyStr}.`;
+          card.appendChild(ban);
         }
       }
 
-      document.getElementById("prevQBtn").disabled = idx === 0;
-      const isLast = idx === total - 1;
-      document.getElementById("nextQBtn").textContent = isLast ? "Анҷоми давр ✓" : "Саволи навбатӣ →";
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === total - 1 ? "Анҷоми давр ✓" : "Навбатӣ →";
     }
 
     function finishRound() {
-      const total = activeRound.ids.length;
-      const correct = activeRound.ids.filter(id => activeRound.results[id] === true).length;
+      stopTimer();
+      const total = active.ids.length;
+      const correct = active.ids.filter(id => active.results[id] === true).length;
       const score = total > 0 ? Math.max(1, Math.round((correct / total) * 100)) : 0;
 
       const now = new Date();
       const dateStr = now.toLocaleDateString("tg-TJ", { day: "numeric", month: "short" }) +
         ", " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-      db.history.unshift({
-        label: modeLabel(activeRound.mode),
+      state.history.unshift({
+        label: modeName(active.mode),
         total,
         correct,
         score,
         dateStr
       });
-      db.history = db.history.slice(0, 30);
-      db.unfinished = null;
-      saveDB();
+      state.history = state.history.slice(0, 30);
+      state.unfinished = null;
+      saveState();
 
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("summaryView").classList.remove("hidden");
 
-      const scoreEl = document.getElementById("finalScore");
+      const scoreEl = document.getElementById("sumScore");
       scoreEl.textContent = `${score} / 100`;
-      scoreEl.style.color = score >= 75 ? "var(--green)" : (score >= 50 ? "#b45309" : "var(--red)");
-      document.getElementById("finalDetail").textContent =
-        `Ҷавобҳои дуруст: ${correct} аз ${total} савол`;
+      scoreEl.style.color = score >= 75 ? "var(--ok)" : (score >= 50 ? "var(--warn)" : "var(--bad)");
+      document.getElementById("sumSub").textContent =
+        `Дуруст: ${correct} аз ${total} савол • Вақт: ${formatTime(active.elapsedSec || 0)}`;
     }
 
-    // Event bindings
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        db.mode = btn.dataset.mode;
-        saveDB();
+    // Bindings
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    document.getElementById("newShuffleHomeBtn").addEventListener("click", () => {
+      createRound(state.mode);
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        state.mode = b.dataset.mode;
+        saveState();
         renderHome();
       });
     });
 
-    document.getElementById("newFirstToggle").addEventListener("change", e => {
-      db.newFirst = e.target.checked;
-      saveDB();
+    document.querySelectorAll(".size-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        state.roundSize = Number(p.dataset.size);
+        saveState();
+        renderHome();
+      });
     });
 
-    document.getElementById("startRoundBtn").addEventListener("click", startNewRound);
-    document.getElementById("resumeBtn").addEventListener("click", resumeRound);
-    document.getElementById("againBtn").addEventListener("click", startNewRound);
-    document.getElementById("toHomeBtn").addEventListener("click", renderHome);
+    document.getElementById("tNewFirst").addEventListener("change", e => {
+      state.newFirst = e.target.checked;
+      saveState();
+    });
 
-    document.getElementById("backHomeBtn").addEventListener("click", () => {
-      db.unfinished = activeRound;
-      saveDB();
+    document.getElementById("tShuffleOpts").addEventListener("change", e => {
+      state.shuffleOpts = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("tTimer").addEventListener("change", e => {
+      state.timerEnabled = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => createRound(state.mode));
+    document.getElementById("resumeRoundBtn").addEventListener("click", () => {
+      if (!state.unfinished) return;
+      active = state.unfinished;
+      openQuiz();
+    });
+
+    document.getElementById("nextRandomRoundBtn").addEventListener("click", () => createRound(state.mode));
+    document.getElementById("backMainBtn").addEventListener("click", renderHome);
+
+    document.getElementById("homeBackBtn").addEventListener("click", () => {
+      state.unfinished = active;
+      saveState();
       renderHome();
     });
 
-    document.getElementById("prevQBtn").addEventListener("click", () => {
-      if (activeRound && activeRound.idx > 0) {
-        activeRound.idx--;
-        db.unfinished = activeRound;
-        saveDB();
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (active && active.idx > 0) {
+        active.idx--;
+        state.unfinished = active;
+        saveState();
         renderQuestion();
       }
     });
 
-    document.getElementById("nextQBtn").addEventListener("click", () => {
-      if (!activeRound) return;
-      if (activeRound.idx < activeRound.ids.length - 1) {
-        activeRound.idx++;
-        db.unfinished = activeRound;
-        saveDB();
+    document.getElementById("reshuffleCurrentBtn").addEventListener("click", () => {
+      if (!active) return;
+      const pool = getPool(active.mode).map(q => q.uid).filter(id => !active.ids.includes(id));
+      if (pool.length === 0) return;
+      const replacement = pool[Math.floor(Math.random() * pool.length)];
+      const curId = active.ids[active.idx];
+      delete active.results[curId];
+      delete active.picks[curId];
+      active.ids[active.idx] = replacement;
+      active.presentations[replacement] = buildQuestionPresentation(Q_BY_ID[replacement]);
+      state.unfinished = active;
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!active) return;
+      if (active.idx < active.ids.length - 1) {
+        active.idx++;
+        state.unfinished = active;
+        saveState();
         renderQuestion();
       } else {
         finishRound();
       }
     });
 
-    document.getElementById("resetStatsBtn").addEventListener("click", () => {
-      if (!confirm("Ҳамаи омор, даврҳои гузашта ва рӯйхати хатоҳо тоза карда шаванд?")) return;
-      db.seenIds = [];
-      db.mistakeIds = [];
-      db.history = [];
-      db.unfinished = null;
-      activeRound = null;
-      saveDB();
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pishrafti_test_iqtisod.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Ҳамаи омор ва хатоҳои сабтшуда тоза карда шаванд?")) return;
+      state.seenIds = [];
+      state.mistakeIds = [];
+      state.history = [];
+      state.unfinished = null;
+      active = null;
+      saveState();
       renderHome();
     });
 
-    loadDB();
+    loadState();
     renderHome();
   </script>
 </body>
